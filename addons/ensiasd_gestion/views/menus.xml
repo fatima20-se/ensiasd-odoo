@@ -4,4 +4,6 @@
             sequence='9' groups='group_admin_ens'/>
   <menuitem id='menu_filiere' name='Filières' parent='menu_config'
             action='action_filiere' sequence='1'/>
+  <menuitem id='menu_module' name='Modules' parent='menu_config'
+            action='action_module' sequence='2'/>         
 </odoo>

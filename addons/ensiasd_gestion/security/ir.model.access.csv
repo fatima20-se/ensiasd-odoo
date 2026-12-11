@@ -2,3 +2,6 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 a_filiere_etu,filiere etudiant,model_ensiasd_filiere,group_etudiant,1,0,0,0
 a_filiere_prof,filiere prof,model_ensiasd_filiere,group_professeur,1,0,0,0
 a_filiere_adm,filiere admin,model_ensiasd_filiere,group_admin_ens,1,1,1,1
+a_module_etu,module etudiant,model_ensiasd_module,group_etudiant,1,0,0,0
+a_module_prof,module prof,model_ensiasd_module,group_professeur,1,0,0,0
+a_module_adm,module admin,model_ensiasd_module,group_admin_ens,1,1,1,1
