@@ -1,0 +1,32 @@
+<odoo>
+  <record id='module_category_ensiasd' model='ir.module.category'>
+    <field name='name'>ENSIASD</field>
+  </record>
+
+  <record id='privilege_etudiant' model='res.groups.privilege'>
+    <field name='name'>ENSIASD Étudiant</field>
+    <field name='category_id' ref='module_category_ensiasd'/>
+  </record>
+  <record id='privilege_professeur' model='res.groups.privilege'>
+    <field name='name'>ENSIASD Professeur</field>
+    <field name='category_id' ref='module_category_ensiasd'/>
+  </record>
+  <record id='privilege_admin' model='res.groups.privilege'>
+    <field name='name'>ENSIASD Administration</field>
+    <field name='category_id' ref='module_category_ensiasd'/>
+  </record>
+
+  <record id='group_etudiant' model='res.groups'>
+    <field name='name'>Étudiant</field>
+    <field name='privilege_id' ref='privilege_etudiant'/>
+  </record>
+  <record id='group_professeur' model='res.groups'>
+    <field name='name'>Professeur</field>
+    <field name='privilege_id' ref='privilege_professeur'/>
+  </record>
+  <record id='group_admin_ens' model='res.groups'>
+    <field name='name'>Administrateur ENSIASD</field>
+    <field name='privilege_id' ref='privilege_admin'/>
+    <field name='implied_ids' eval='[(4, ref(&quot;group_professeur&quot;))]'/>
+  </record>
+</odoo>
