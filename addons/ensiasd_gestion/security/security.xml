@@ -29,4 +29,83 @@
     <field name='privilege_id' ref='privilege_admin'/>
     <field name='implied_ids' eval='[(4, ref(&quot;group_professeur&quot;))]'/>
   </record>
+    <!-- Étudiants -->
+  <record id='rule_etudiant_etu' model='ir.rule'>
+    <field name='name'>Étudiant : sa fiche</field>
+    <field name='model_id' ref='model_ensiasd_etudiant'/>
+    <field name='groups' eval='[(4, ref(&quot;group_etudiant&quot;))]'/>
+    <field name='domain_force'>[('user_id', '=', user.id)]</field>
+  </record>
+  <record id='rule_etudiant_prof' model='ir.rule'>
+    <field name='name'>Professeur : étudiants de ses filières</field>
+    <field name='model_id' ref='model_ensiasd_etudiant'/>
+    <field name='groups' eval='[(4, ref(&quot;group_professeur&quot;))]'/>
+    <field name='domain_force'>[('filiere_id.module_ids.enseignant_ids', 'in', [user.id])]</field>
+  </record>
+  <record id='rule_etudiant_admin' model='ir.rule'>
+    <field name='name'>Admin : tous les étudiants</field>
+    <field name='model_id' ref='model_ensiasd_etudiant'/>
+    <field name='groups' eval='[(4, ref(&quot;group_admin_ens&quot;))]'/>
+    <field name='domain_force'>[(1, '=', 1)]</field>
+  </record>
+
+  <!-- Séances -->
+  <record id='rule_seance_etu' model='ir.rule'>
+    <field name='name'>Étudiant : séances de sa filière</field>
+    <field name='model_id' ref='model_ensiasd_seance'/>
+    <field name='groups' eval='[(4, ref(&quot;group_etudiant&quot;))]'/>
+    <field name='domain_force'>[('filiere_id', '=', user.filiere_id.id)]</field>
+  </record>
+  <record id='rule_seance_prof' model='ir.rule'>
+    <field name='name'>Professeur : ses séances</field>
+    <field name='model_id' ref='model_ensiasd_seance'/>
+    <field name='groups' eval='[(4, ref(&quot;group_professeur&quot;))]'/>
+    <field name='domain_force'>[('professeur_id', '=', user.id)]</field>
+  </record>
+  <record id='rule_seance_admin' model='ir.rule'>
+    <field name='name'>Admin : toutes les séances</field>
+    <field name='model_id' ref='model_ensiasd_seance'/>
+    <field name='groups' eval='[(4, ref(&quot;group_admin_ens&quot;))]'/>
+    <field name='domain_force'>[(1, '=', 1)]</field>
+  </record>
+
+  <!-- Évaluations -->
+  <record id='rule_eval_etu' model='ir.rule'>
+    <field name='name'>Étudiant : évaluations de sa filière</field>
+    <field name='model_id' ref='model_ensiasd_evaluation'/>
+    <field name='groups' eval='[(4, ref(&quot;group_etudiant&quot;))]'/>
+    <field name='domain_force'>[('filiere_id', '=', user.filiere_id.id)]</field>
+  </record>
+  <record id='rule_eval_prof' model='ir.rule'>
+    <field name='name'>Professeur : ses évaluations</field>
+    <field name='model_id' ref='model_ensiasd_evaluation'/>
+    <field name='groups' eval='[(4, ref(&quot;group_professeur&quot;))]'/>
+    <field name='domain_force'>['|', ('surveillant_ids', 'in', [user.id]), ('module_id.enseignant_ids', 'in', [user.id])]</field>
+  </record>
+  <record id='rule_eval_admin' model='ir.rule'>
+    <field name='name'>Admin : toutes les évaluations</field>
+    <field name='model_id' ref='model_ensiasd_evaluation'/>
+    <field name='groups' eval='[(4, ref(&quot;group_admin_ens&quot;))]'/>
+    <field name='domain_force'>[(1, '=', 1)]</field>
+  </record>
+
+  <!-- Notes -->
+  <record id='rule_note_etu' model='ir.rule'>
+    <field name='name'>Étudiant : ses notes</field>
+    <field name='model_id' ref='model_ensiasd_note'/>
+    <field name='groups' eval='[(4, ref(&quot;group_etudiant&quot;))]'/>
+    <field name='domain_force'>[('etudiant_id.user_id', '=', user.id)]</field>
+  </record>
+  <record id='rule_note_prof' model='ir.rule'>
+    <field name='name'>Professeur : notes de ses modules</field>
+    <field name='model_id' ref='model_ensiasd_note'/>
+    <field name='groups' eval='[(4, ref(&quot;group_professeur&quot;))]'/>
+    <field name='domain_force'>[('module_id.enseignant_ids', 'in', [user.id])]</field>
+  </record>
+  <record id='rule_note_admin' model='ir.rule'>
+    <field name='name'>Admin : toutes les notes</field>
+    <field name='model_id' ref='model_ensiasd_note'/>
+    <field name='groups' eval='[(4, ref(&quot;group_admin_ens&quot;))]'/>
+    <field name='domain_force'>[(1, '=', 1)]</field>
+  </record>
 </odoo>

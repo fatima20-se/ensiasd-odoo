@@ -8,7 +8,8 @@ class Filiere(models.Model):
 
     name = fields.Char('Intitulé', required=True)
     code = fields.Char('Code', required=True)
-
+    module_ids = fields.One2many('ensiasd.module', 'filiere_id', 'Modules')
+    
     _code_unique = models.Constraint(
         'unique(code)', 'Le code de la filière doit être unique.')
 
