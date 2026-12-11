@@ -5,5 +5,8 @@
   <menuitem id='menu_filiere' name='Filières' parent='menu_config'
             action='action_filiere' sequence='1'/>
   <menuitem id='menu_module' name='Modules' parent='menu_config'
-            action='action_module' sequence='2'/>         
+            action='action_module' sequence='2'/> 
+  <menuitem id='menu_scolarite' name='Scolarité' parent='menu_root' sequence='1'/>
+  <menuitem id='menu_etudiant' name='Étudiants' parent='menu_scolarite'
+            action='action_etudiant' sequence='1'/>                  
 </odoo>

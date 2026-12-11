@@ -5,3 +5,6 @@ a_filiere_adm,filiere admin,model_ensiasd_filiere,group_admin_ens,1,1,1,1
 a_module_etu,module etudiant,model_ensiasd_module,group_etudiant,1,0,0,0
 a_module_prof,module prof,model_ensiasd_module,group_professeur,1,0,0,0
 a_module_adm,module admin,model_ensiasd_module,group_admin_ens,1,1,1,1
+a_etudiant_etu,etudiant etudiant,model_ensiasd_etudiant,group_etudiant,1,0,0,0
+a_etudiant_prof,etudiant prof,model_ensiasd_etudiant,group_professeur,1,0,0,0
+a_etudiant_adm,etudiant admin,model_ensiasd_etudiant,group_admin_ens,1,1,1,1

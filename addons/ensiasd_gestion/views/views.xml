@@ -28,4 +28,42 @@
     <field name='res_model'>ensiasd.module</field>
     <field name='view_mode'>list,form</field>
   </record>
+    <record id='view_etudiant_list' model='ir.ui.view'>
+    <field name='name'>ensiasd.etudiant.list</field>
+    <field name='model'>ensiasd.etudiant</field>
+    <field name='arch' type='xml'>
+      <list>
+        <field name='cne'/><field name='name'/><field name='filiere_id'/>
+        <field name='email'/><field name='phone'/>
+      </list>
+    </field>
+  </record>
+  <record id='view_etudiant_form' model='ir.ui.view'>
+    <field name='name'>ensiasd.etudiant.form</field>
+    <field name='model'>ensiasd.etudiant</field>
+    <field name='arch' type='xml'>
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name='name'/>
+              <field name='cne'/>
+              <field name='date_naissance'/>
+              <field name='filiere_id'/>
+            </group>
+            <group>
+              <field name='email'/>
+              <field name='phone'/>
+              <field name='user_id'/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id='action_etudiant' model='ir.actions.act_window'>
+    <field name='name'>Étudiants</field>
+    <field name='res_model'>ensiasd.etudiant</field>
+    <field name='view_mode'>list,form</field>
+  </record>
 </odoo>
