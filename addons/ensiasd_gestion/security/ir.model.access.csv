@@ -8,3 +8,12 @@ a_module_adm,module admin,model_ensiasd_module,group_admin_ens,1,1,1,1
 a_etudiant_etu,etudiant etudiant,model_ensiasd_etudiant,group_etudiant,1,0,0,0
 a_etudiant_prof,etudiant prof,model_ensiasd_etudiant,group_professeur,1,0,0,0
 a_etudiant_adm,etudiant admin,model_ensiasd_etudiant,group_admin_ens,1,1,1,1
+a_seance_etu,seance etudiant,model_ensiasd_seance,group_etudiant,1,0,0,0
+a_seance_prof,seance prof,model_ensiasd_seance,group_professeur,1,0,0,0
+a_seance_adm,seance admin,model_ensiasd_seance,group_admin_ens,1,1,1,1
+a_eval_etu,evaluation etudiant,model_ensiasd_evaluation,group_etudiant,1,0,0,0
+a_eval_prof,evaluation prof,model_ensiasd_evaluation,group_professeur,1,0,0,0
+a_eval_adm,evaluation admin,model_ensiasd_evaluation,group_admin_ens,1,1,1,1
+a_note_etu,note etudiant,model_ensiasd_note,group_etudiant,1,0,0,0
+a_note_prof,note prof,model_ensiasd_note,group_professeur,1,1,1,0
+a_note_adm,note admin,model_ensiasd_note,group_admin_ens,1,1,1,1

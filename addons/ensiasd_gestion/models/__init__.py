@@ -1,1 +1,1 @@
-from . import referentiel, etudiant, res_users
+from . import referentiel, etudiant, res_users, seance, evaluation, note
