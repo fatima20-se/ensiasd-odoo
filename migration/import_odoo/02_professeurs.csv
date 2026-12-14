@@ -1,0 +1,13 @@
+id,login,name,email,phone,group_ids/id
+ensiasd_migration.prof_p001,ensiasd.demo.p001,Sara El-Ateif,prof01@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p002,ensiasd.demo.p002,Basma Saad,prof02@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p003,ensiasd.demo.p003,Adil Baqach,prof03@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p004,ensiasd.demo.p004,Imad El Hanouti,prof04@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p005,ensiasd.demo.p005,Mohamed Saad Azizi,prof05@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p006,ensiasd.demo.p006,Safae Smiri,prof06@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p007,ensiasd.demo.p007,Latifa Rassam,prof07@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p008,ensiasd.demo.p008,Loubna Karbil,prof08@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p009,ensiasd.demo.p009,Said Ait Temghart,prof09@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p010,ensiasd.demo.p010,Mohcine Boudhane,prof10@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p011,ensiasd.demo.p011,Hasnae L’Amrani,prof11@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"
+ensiasd_migration.prof_p012,ensiasd.demo.p012,Hind Ait Mait,prof12@ensiasd.example,,"base.group_user,ensiasd_gestion.group_professeur"

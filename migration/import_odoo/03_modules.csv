@@ -1,0 +1,25 @@
+id,code,name,filiere_id/id,semestre,coefficient,poids_controle,enseignant_ids/id
+ensiasd_migration.module_ap-01,AP-01,Analyse,ensiasd_migration.filiere_ap,S1,2.0,0.4,ensiasd_migration.prof_p001
+ensiasd_migration.module_ap-02,AP-02,Algèbre,ensiasd_migration.filiere_ap,S1,3.0,0.35,ensiasd_migration.prof_p002
+ensiasd_migration.module_ap-03,AP-03,Physique,ensiasd_migration.filiere_ap,S1,2.0,0.5,ensiasd_migration.prof_p003
+ensiasd_migration.module_ap-04,AP-04,Algorithmique et programmation,ensiasd_migration.filiere_ap,S1,3.0,0.4,ensiasd_migration.prof_p004
+ensiasd_migration.module_il-01,IL-01,Mathématiques appliquées,ensiasd_migration.filiere_il,S1,2.0,0.4,ensiasd_migration.prof_p005
+ensiasd_migration.module_il-02,IL-02,Algorithmes et programmation,ensiasd_migration.filiere_il,S1,3.0,0.35,ensiasd_migration.prof_p006
+ensiasd_migration.module_il-03,IL-03,POO en Java,ensiasd_migration.filiere_il,S1,2.0,0.5,ensiasd_migration.prof_p007
+ensiasd_migration.module_il-04,IL-04,Réseaux informatiques,ensiasd_migration.filiere_il,S1,3.0,0.4,ensiasd_migration.prof_p008
+ensiasd_migration.module_sdbdia-01,SDBDIA-01,Mathématiques pour l’intelligence artificielle,ensiasd_migration.filiere_sdbdia,S1,2.0,0.4,ensiasd_migration.prof_p009
+ensiasd_migration.module_sdbdia-02,SDBDIA-02,Analyse numérique matricielle et statistique,ensiasd_migration.filiere_sdbdia,S1,3.0,0.35,ensiasd_migration.prof_p010
+ensiasd_migration.module_sdbdia-03,SDBDIA-03,Algorithmique et programmation,ensiasd_migration.filiere_sdbdia,S1,2.0,0.5,ensiasd_migration.prof_p011
+ensiasd_migration.module_sdbdia-04,SDBDIA-04,Réseaux informatiques,ensiasd_migration.filiere_sdbdia,S1,3.0,0.4,ensiasd_migration.prof_p012
+ensiasd_migration.module_sitcn-01,SITCN-01,Architecture des ordinateurs et systèmes d’exploitation,ensiasd_migration.filiere_sitcn,S1,2.0,0.4,ensiasd_migration.prof_p001
+ensiasd_migration.module_sitcn-02,SITCN-02,Algorithmes et POO en Java,ensiasd_migration.filiere_sitcn,S1,3.0,0.35,ensiasd_migration.prof_p002
+ensiasd_migration.module_sitcn-03,SITCN-03,Structures de données et Python,ensiasd_migration.filiere_sitcn,S1,2.0,0.5,ensiasd_migration.prof_p003
+ensiasd_migration.module_sitcn-04,SITCN-04,Réseaux informatiques,ensiasd_migration.filiere_sitcn,S1,3.0,0.4,ensiasd_migration.prof_p004
+ensiasd_migration.module_deis-01,DEIS-01,Probability and Statistics for Data Science,ensiasd_migration.filiere_deis,S1,2.0,0.4,ensiasd_migration.prof_p005
+ensiasd_migration.module_deis-02,DEIS-02,Software Engineering Fundamentals,ensiasd_migration.filiere_deis,S1,3.0,0.35,ensiasd_migration.prof_p006
+ensiasd_migration.module_deis-03,DEIS-03,Technical English Communication,ensiasd_migration.filiere_deis,S1,2.0,0.5,ensiasd_migration.prof_p007
+ensiasd_migration.module_deis-04,DEIS-04,Learning Skills and Critical Thinking,ensiasd_migration.filiere_deis,S1,3.0,0.4,ensiasd_migration.prof_p008
+ensiasd_migration.module_mgsi-01,MGSI-01,Stratégie d’entreprise et SI,ensiasd_migration.filiere_mgsi,S1,2.0,0.4,ensiasd_migration.prof_p009
+ensiasd_migration.module_mgsi-02,MGSI-02,Réseaux et administration des systèmes,ensiasd_migration.filiere_mgsi,S1,3.0,0.35,ensiasd_migration.prof_p010
+ensiasd_migration.module_mgsi-03,MGSI-03,Algorithmique et programmation,ensiasd_migration.filiere_mgsi,S1,2.0,0.5,ensiasd_migration.prof_p011
+ensiasd_migration.module_mgsi-04,MGSI-04,Mathématiques appliquées,ensiasd_migration.filiere_mgsi,S1,3.0,0.4,ensiasd_migration.prof_p012

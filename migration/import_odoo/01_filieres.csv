@@ -1,0 +1,7 @@
+id,code,name
+ensiasd_migration.filiere_ap,AP,Cycle préparatoire
+ensiasd_migration.filiere_il,IL,Ingénierie Logicielle
+ensiasd_migration.filiere_sdbdia,SDBDIA,"Sciences des Données, Big Data & IA"
+ensiasd_migration.filiere_sitcn,SITCN,Sécurité IT et Confiance Numérique
+ensiasd_migration.filiere_deis,DEIS,Data Engineering and Intelligent Systems
+ensiasd_migration.filiere_mgsi,MGSI,Management et Gouvernance des Systèmes d’Information
