@@ -1,6 +1,8 @@
+
 import base64
 import pypdf
 from unittest.mock import patch, MagicMock
+from io import BytesIO
 
 from odoo.exceptions import ValidationError, AccessError, UserError
 from odoo.tests.common import TransactionCase
@@ -11,44 +13,79 @@ class TestCours(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+
         Filiere = cls.env['ensiasd.filiere']
-        cls.gi = Filiere.create({'name': 'Génie Informatique', 'code': 'GI'})
-        cls.ia = Filiere.create({'name': 'Intelligence Artificielle', 'code': 'IA'})
+        cls.gi = Filiere.create({
+            'name': 'Génie Informatique',
+            'code': 'GI'
+        })
+        cls.ia = Filiere.create({
+            'name': 'Intelligence Artificielle',
+            'code': 'IA'
+        })
+
         g_prof = cls.env.ref('ensiasd_gestion.group_professeur')
         g_etu = cls.env.ref('ensiasd_gestion.group_etudiant')
+
         cls.prof = cls.env['res.users'].create({
-            'name': 'Prof Cours', 'login': 'prof_cours',
-            'group_ids': [(4, g_prof.id)]})
+            'name': 'Prof Cours',
+            'login': 'prof_cours',
+            'group_ids': [(4, g_prof.id)]
+        })
         cls.autre_prof = cls.env['res.users'].create({
-            'name': 'Autre Prof', 'login': 'autre_prof',
-            'group_ids': [(4, g_prof.id)]})
+            'name': 'Autre Prof',
+            'login': 'autre_prof',
+            'group_ids': [(4, g_prof.id)]
+        })
         cls.etu_user = cls.env['res.users'].create({
-            'name': 'Etudiant Cours', 'login': 'etu_cours',
-            'group_ids': [(4, g_etu.id)]})
+            'name': 'Etudiant Cours',
+            'login': 'etu_cours',
+            'group_ids': [(4, g_etu.id)]
+        })
+
         cls.env['ensiasd.etudiant'].create({
-            'name': 'Etudiant Cours', 'cne': 'C1',
-            'filiere_id': cls.gi.id, 'user_id': cls.etu_user.id})
+            'name': 'Etudiant Cours',
+            'cne': 'C1',
+            'filiere_id': cls.gi.id,
+            'user_id': cls.etu_user.id
+        })
+
         Module = cls.env['ensiasd.module']
         cls.mod_gi = Module.create({
-            'name': 'Algorithmique', 'code': 'ALG', 'filiere_id': cls.gi.id,
-            'enseignant_ids': [(4, cls.prof.id)]})
+            'name': 'Algorithmique',
+            'code': 'ALG',
+            'filiere_id': cls.gi.id,
+            'enseignant_ids': [(4, cls.prof.id)]
+        })
         cls.mod_ia = Module.create({
-            'name': 'Deep Learning', 'code': 'DL', 'filiere_id': cls.ia.id,
-            'enseignant_ids': [(4, cls.prof.id)]})
+            'name': 'Deep Learning',
+            'code': 'DL',
+            'filiere_id': cls.ia.id,
+            'enseignant_ids': [(4, cls.prof.id)]
+        })
 
     def _cours(self, module, **kw):
-        vals = {'name': 'Cours test', 'module_id': module.id,
-                'professeur_id': self.prof.id}
+        vals = {
+            'name': 'Cours test',
+            'module_id': module.id,
+            'professeur_id': self.prof.id
+        }
         vals.update(kw)
         return self.env['ensiasd.cours'].create(vals)
 
     def test_generation_resume(self):
         cours = self._cours(self.mod_gi)
         Cours = type(cours)
-        with patch.object(Cours, '_extraire_texte', return_value='Texte du cours'), \
-                patch.object(Cours, '_appeler_llm',
-                             return_value=('modele-test', 'Résumé test')):
+
+        with patch.object(
+            Cours, '_extraire_texte',
+            return_value='Texte du cours'
+        ), patch.object(
+            Cours, '_appeler_llm',
+            return_value=('modele-test', 'Résumé test')
+        ):
             cours.action_generer_resume()
+
         self.assertEqual(cours.etat, 'genere')
         self.assertEqual(cours.resume, 'Résumé test')
 
@@ -59,13 +96,28 @@ class TestCours(TransactionCase):
 
     def test_professeur_hors_module(self):
         with self.assertRaises(ValidationError):
-            self._cours(self.mod_gi, professeur_id=self.autre_prof.id)
+            self._cours(
+                self.mod_gi,
+                professeur_id=self.autre_prof.id
+            )
 
     def test_etudiant_voit_sa_filiere_et_resumes_generes(self):
-        visible = self._cours(self.mod_gi, etat='genere', resume='ok')
+        visible = self._cours(
+            self.mod_gi,
+            etat='genere',
+            resume='ok'
+        )
         self._cours(self.mod_gi, etat='brouillon')
-        self._cours(self.mod_ia, etat='genere', resume='autre filière')
-        vus = self.env['ensiasd.cours'].with_user(self.etu_user).search([])
+        self._cours(
+            self.mod_ia,
+            etat='genere',
+            resume='autre filière'
+        )
+
+        vus = self.env['ensiasd.cours'].with_user(
+            self.etu_user
+        ).search([])
+
         self.assertEqual(vus, visible)
 
     def test_decoupage_cours_long(self):
@@ -95,10 +147,12 @@ class TestCours(TransactionCase):
             'https://example.com/chat/completions'
         )
         params.set_param(
-            'ensiasd_resume_ia.api_key', 'test-key'
+            'ensiasd_resume_ia.api_key',
+            'test-key'
         )
         params.set_param(
-            'ensiasd_resume_ia.model', 'modele-test'
+            'ensiasd_resume_ia.model',
+            'modele-test'
         )
 
         reponse_429 = MagicMock()
@@ -140,13 +194,16 @@ class TestCours(TransactionCase):
             'https://example.com/chat/completions'
         )
         params.set_param(
-            'ensiasd_resume_ia.model', 'modele-test'
+            'ensiasd_resume_ia.model',
+            'modele-test'
         )
 
         reponse = MagicMock()
         reponse.status_code = 500
         reponse.raise_for_status.side_effect = (
-            __import__('requests').exceptions.HTTPError('Erreur serveur')
+            __import__('requests').exceptions.HTTPError(
+                'Erreur serveur'
+            )
         )
 
         with patch('requests.post', return_value=reponse):
@@ -155,34 +212,53 @@ class TestCours(TransactionCase):
                     'Texte du cours'
                 )
 
-def test_extraction_pdf_avec_texte(self):
-    cours = self._cours(
-        self.mod_gi,
-        fichier=base64.b64encode(b'pdf-factice').decode()
-    )
+    def test_extraction_pdf_avec_texte(self):
+        cours = self._cours(
+            self.mod_gi,
+            fichier=base64.b64encode(
+                b'pdf-factice'
+            ).decode()
+        )
 
-    page = MagicMock()
-    page.extract_text.return_value = 'Introduction au cours'
-    lecteur = MagicMock()
-    lecteur.pages = [page]
+        with patch.object(
+            pypdf.PdfReader,
+            '__init__',
+            return_value=None
+        ), patch.object(
+            pypdf.PdfReader,
+            'pages',
+            new_callable=lambda: property(
+                lambda self: [
+                    MagicMock(
+                        extract_text=lambda: 'Introduction au cours'
+                    )
+                ]
+            )
+        ):
+            texte = cours._extraire_texte()
 
-    with patch('pypdf.PdfReader', return_value=lecteur):
-        texte = cours._extraire_texte()
+        self.assertEqual(texte, 'Introduction au cours')
 
-    self.assertEqual(texte, 'Introduction au cours')
+    def test_extraction_pdf_sans_texte(self):
+        cours = self._cours(
+            self.mod_gi,
+            fichier=base64.b64encode(
+                b'pdf-factice'
+            ).decode()
+        )
 
-
-def test_extraction_pdf_sans_texte(self):
-    cours = self._cours(
-        self.mod_gi,
-        fichier=base64.b64encode(b'pdf-factice').decode()
-    )
-
-    page = MagicMock()
-    page.extract_text.return_value = ''
-    lecteur = MagicMock()
-    lecteur.pages = [page]
-
-    with patch('pypdf.PdfReader', return_value=lecteur):
-        with self.assertRaises(UserError):
-            cours._extraire_texte()
+        with patch.object(
+            pypdf.PdfReader,
+            '__init__',
+            return_value=None
+        ), patch.object(
+            pypdf.PdfReader,
+            'pages',
+            new_callable=lambda: property(
+                lambda self: [
+                    MagicMock(extract_text=lambda: '')
+                ]
+            )
+        ):
+            with self.assertRaises(UserError):
+                cours._extraire_texte()
