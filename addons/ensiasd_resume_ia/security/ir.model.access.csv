@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+a_cours_etu,cours etudiant,model_ensiasd_cours,ensiasd_gestion.group_etudiant,1,0,0,0
+a_cours_prof,cours prof,model_ensiasd_cours,ensiasd_gestion.group_professeur,1,1,1,1
+a_cours_adm,cours admin,model_ensiasd_cours,ensiasd_gestion.group_admin_ens,1,1,1,1

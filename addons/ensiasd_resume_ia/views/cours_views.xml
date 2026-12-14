@@ -1,0 +1,61 @@
+<odoo>
+  <record id='view_cours_list' model='ir.ui.view'>
+    <field name='name'>ensiasd.cours.list</field>
+    <field name='model'>ensiasd.cours</field>
+    <field name='arch' type='xml'>
+      <list>
+        <field name='name'/><field name='module_id'/><field name='filiere_id'/>
+        <field name='etat'/><field name='date_resume'/>
+      </list>
+    </field>
+  </record>
+
+  <record id='view_cours_form' model='ir.ui.view'>
+    <field name='name'>ensiasd.cours.form</field>
+    <field name='model'>ensiasd.cours</field>
+    <field name='arch' type='xml'>
+      <form>
+        <header>
+          <button name='action_generer_resume' type='object'
+                  string='Générer le résumé' class='btn-primary'
+                  invisible='not fichier'
+                  groups='ensiasd_gestion.group_professeur'/>
+          <field name='etat' widget='statusbar' statusbar_visible='brouillon,genere'/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name='name'/>
+              <field name='module_id'/>
+              <field name='professeur_id' groups='ensiasd_gestion.group_professeur'/>
+            </group>
+            <group>
+              <field name='fichier' filename='fichier_nom'
+                     groups='ensiasd_gestion.group_professeur'/>
+              <field name='fichier_nom' invisible='1'
+                     groups='ensiasd_gestion.group_professeur'/>
+            </group>
+          </group>
+          <group string='Résumé'>
+            <field name='resume' nolabel='1' readonly='1'/>
+          </group>
+          <group string='Informations techniques'
+                 groups='ensiasd_gestion.group_professeur'>
+            <field name='modele_ia'/>
+            <field name='date_resume'/>
+            <field name='message_erreur' invisible='not message_erreur'/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id='action_cours' model='ir.actions.act_window'>
+    <field name='name'>Cours et résumés</field>
+    <field name='res_model'>ensiasd.cours</field>
+    <field name='view_mode'>list,form</field>
+  </record>
+
+  <menuitem id='menu_cours' name='Cours et résumés IA'
+            parent='ensiasd_gestion.menu_root' action='action_cours' sequence='4'/>
+</odoo>
