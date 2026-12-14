@@ -1,0 +1,49 @@
+id,cne,name,email,phone,date_naissance,filiere_id/id
+ensiasd_migration.etudiant_x000000001,X000000001,Meryem Alaoui,etudiant01@ensiasd.example,+212600000001,2008-02-02,ensiasd_migration.filiere_ap
+ensiasd_migration.etudiant_x000000002,X000000002,Salma Amrani,,+212600000002,2007-03-03,ensiasd_migration.filiere_ap
+ensiasd_migration.etudiant_x000000003,X000000003,Hajar Bennani,etudiant03@ensiasd.example,,2008-04-04,ensiasd_migration.filiere_ap
+ensiasd_migration.etudiant_x000000004,X000000004,Inès Benjelloun,etudiant04@ensiasd.example,+212600000004,2007-05-05,ensiasd_migration.filiere_ap
+ensiasd_migration.etudiant_x000000005,X000000005,Nour El Fassi,etudiant05@ensiasd.example,+212600000005,2008-06-06,ensiasd_migration.filiere_ap
+ensiasd_migration.etudiant_x000000006,X000000006,Youssef Idrissi,etudiant06@ensiasd.example,+212600000006,2007-07-07,ensiasd_migration.filiere_ap
+ensiasd_migration.etudiant_x000000007,X000000007,Ilyas Lahlou,etudiant07@ensiasd.example,+212600000007,2008-08-08,ensiasd_migration.filiere_ap
+ensiasd_migration.etudiant_x000000008,X000000008,Anas Mansouri,etudiant08@ensiasd.example,+212600000008,2007-09-09,ensiasd_migration.filiere_ap
+ensiasd_migration.etudiant_x000000009,X000000009,Youssef Benjelloun,etudiant09@ensiasd.example,+212600000009,2005-10-10,ensiasd_migration.filiere_il
+ensiasd_migration.etudiant_x000000010,X000000010,Ilyas El Fassi,etudiant10@ensiasd.example,+212600000010,2004-11-11,ensiasd_migration.filiere_il
+ensiasd_migration.etudiant_x000000011,X000000011,Anas Idrissi,etudiant11@ensiasd.example,+212600000011,2005-12-12,ensiasd_migration.filiere_il
+ensiasd_migration.etudiant_x000000012,X000000012,Adam Lahlou,etudiant12@ensiasd.example,+212600000012,2004-01-13,ensiasd_migration.filiere_il
+ensiasd_migration.etudiant_x000000013,X000000013,Meryem Mansouri,etudiant13@ensiasd.example,+212600000013,2005-02-14,ensiasd_migration.filiere_il
+ensiasd_migration.etudiant_x000000014,X000000014,Salma Tazi,etudiant14@ensiasd.example,+212600000014,2004-03-15,ensiasd_migration.filiere_il
+ensiasd_migration.etudiant_x000000015,X000000015,Hajar Alaoui,etudiant15@ensiasd.example,+212600000015,2005-04-16,ensiasd_migration.filiere_il
+ensiasd_migration.etudiant_x000000016,X000000016,Inès Amrani,etudiant16@ensiasd.example,+212600000016,2004-05-17,ensiasd_migration.filiere_il
+ensiasd_migration.etudiant_x000000017,X000000017,Salma Lahlou,etudiant17@ensiasd.example,+212600000017,2005-06-18,ensiasd_migration.filiere_sdbdia
+ensiasd_migration.etudiant_x000000018,X000000018,Hajar Mansouri,etudiant18@ensiasd.example,+212600000018,2004-07-19,ensiasd_migration.filiere_sdbdia
+ensiasd_migration.etudiant_x000000019,X000000019,Inès Tazi,etudiant19@ensiasd.example,+212600000019,2005-08-20,ensiasd_migration.filiere_sdbdia
+ensiasd_migration.etudiant_x000000020,X000000020,Nour Alaoui,etudiant20@ensiasd.example,+212600000020,2004-09-21,ensiasd_migration.filiere_sdbdia
+ensiasd_migration.etudiant_x000000021,X000000021,Youssef Amrani,etudiant21@ensiasd.example,+212600000021,2005-10-22,ensiasd_migration.filiere_sdbdia
+ensiasd_migration.etudiant_x000000022,X000000022,Ilyas Bennani,etudiant22@ensiasd.example,+212600000022,2004-11-23,ensiasd_migration.filiere_sdbdia
+ensiasd_migration.etudiant_x000000023,X000000023,Anas Benjelloun,etudiant23@ensiasd.example,+212600000023,2005-12-24,ensiasd_migration.filiere_sdbdia
+ensiasd_migration.etudiant_x000000024,X000000024,Adam El Fassi,etudiant24@ensiasd.example,+212600000024,2004-01-25,ensiasd_migration.filiere_sdbdia
+ensiasd_migration.etudiant_x000000025,X000000025,Ilyas Alaoui,etudiant25@ensiasd.example,+212600000025,2005-02-26,ensiasd_migration.filiere_sitcn
+ensiasd_migration.etudiant_x000000026,X000000026,Anas Amrani,etudiant26@ensiasd.example,+212600000026,2004-03-27,ensiasd_migration.filiere_sitcn
+ensiasd_migration.etudiant_x000000027,X000000027,Adam Bennani,etudiant27@ensiasd.example,+212600000027,2005-04-28,ensiasd_migration.filiere_sitcn
+ensiasd_migration.etudiant_x000000028,X000000028,Meryem Benjelloun,etudiant28@ensiasd.example,+212600000028,2004-05-01,ensiasd_migration.filiere_sitcn
+ensiasd_migration.etudiant_x000000029,X000000029,Salma El Fassi,etudiant29@ensiasd.example,+212600000029,2005-06-02,ensiasd_migration.filiere_sitcn
+ensiasd_migration.etudiant_x000000030,X000000030,Hajar Idrissi,etudiant30@ensiasd.example,+212600000030,2004-07-03,ensiasd_migration.filiere_sitcn
+ensiasd_migration.etudiant_x000000031,X000000031,Inès Lahlou,etudiant31@ensiasd.example,+212600000031,2005-08-04,ensiasd_migration.filiere_sitcn
+ensiasd_migration.etudiant_x000000032,X000000032,Nour Mansouri,etudiant32@ensiasd.example,+212600000032,2004-09-05,ensiasd_migration.filiere_sitcn
+ensiasd_migration.etudiant_x000000033,X000000033,Hajar Benjelloun,etudiant33@ensiasd.example,+212600000033,2005-10-06,ensiasd_migration.filiere_deis
+ensiasd_migration.etudiant_x000000034,X000000034,Inès El Fassi,etudiant34@ensiasd.example,+212600000034,2004-11-07,ensiasd_migration.filiere_deis
+ensiasd_migration.etudiant_x000000035,X000000035,Nour Idrissi,etudiant35@ensiasd.example,+212600000035,2005-12-08,ensiasd_migration.filiere_deis
+ensiasd_migration.etudiant_x000000036,X000000036,Youssef Lahlou,etudiant36@ensiasd.example,+212600000036,2004-01-09,ensiasd_migration.filiere_deis
+ensiasd_migration.etudiant_x000000037,X000000037,Ilyas Mansouri,etudiant37@ensiasd.example,+212600000037,2005-02-10,ensiasd_migration.filiere_deis
+ensiasd_migration.etudiant_x000000038,X000000038,Anas Tazi,etudiant38@ensiasd.example,+212600000038,2004-03-11,ensiasd_migration.filiere_deis
+ensiasd_migration.etudiant_x000000039,X000000039,Adam Alaoui,etudiant39@ensiasd.example,+212600000039,2005-04-12,ensiasd_migration.filiere_deis
+ensiasd_migration.etudiant_x000000040,X000000040,Meryem Amrani,etudiant40@ensiasd.example,+212600000040,2004-05-13,ensiasd_migration.filiere_deis
+ensiasd_migration.etudiant_x000000041,X000000041,Anas Lahlou,etudiant41@ensiasd.example,+212600000041,2005-06-14,ensiasd_migration.filiere_mgsi
+ensiasd_migration.etudiant_x000000042,X000000042,Adam Mansouri,etudiant42@ensiasd.example,+212600000042,2004-07-15,ensiasd_migration.filiere_mgsi
+ensiasd_migration.etudiant_x000000043,X000000043,Meryem Tazi,etudiant43@ensiasd.example,+212600000043,2005-08-16,ensiasd_migration.filiere_mgsi
+ensiasd_migration.etudiant_x000000044,X000000044,Salma Alaoui,etudiant44@ensiasd.example,+212600000044,2004-09-17,ensiasd_migration.filiere_mgsi
+ensiasd_migration.etudiant_x000000045,X000000045,Hajar Amrani,etudiant45@ensiasd.example,+212600000045,2005-10-18,ensiasd_migration.filiere_mgsi
+ensiasd_migration.etudiant_x000000046,X000000046,Inès Bennani,etudiant46@ensiasd.example,+212600000046,2004-11-19,ensiasd_migration.filiere_mgsi
+ensiasd_migration.etudiant_x000000047,X000000047,Nour Benjelloun,etudiant47@ensiasd.example,+212600000047,2005-12-20,ensiasd_migration.filiere_mgsi
+ensiasd_migration.etudiant_x000000048,X000000048,Youssef El Fassi,etudiant48@ensiasd.example,+212600000048,2004-01-21,ensiasd_migration.filiere_mgsi

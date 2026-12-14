@@ -17,6 +17,7 @@ services:
       PASSWORD: odoo
     volumes:
       - ./addons:/mnt/extra-addons
+      - ./migration:/mnt/ensiasd-migration:ro
       - odoo-data:/var/lib/odoo
 volumes:
   db-data:

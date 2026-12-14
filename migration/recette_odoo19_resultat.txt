@@ -1,0 +1,29 @@
+Odoo 19.0-20261203 | base Docker ensiasd_demo
+
+Chargement persistant
+01_filieres.csv | 6 chargées | 0 message(s)
+02_professeurs.csv | 12 chargées | 0 message(s)
+03_modules.csv | 24 chargées | 0 message(s)
+04_etudiants.csv | 48 chargées | 0 message(s)
+05_horaires.csv | 24 chargées | 0 message(s)
+06_controles.csv | 24 chargées | 0 message(s)
+07_examens.csv | 24 chargées | 0 message(s)
+08_notes.csv | 192 chargées | 0 message(s)
+Notes | 192 relations et calculs vérifiés dans Odoo
+Accès Administrateur ENSIASD accordé à admin.
+Import enregistré | 354 enregistrements
+
+Recette après l’import
+Réimportation | 354 enregistrements réutilisés
+Rôles | étudiant : 4 notes | professeur : 2 séances
+Transaction annulée après la recette.
+Base persistante | 354 enregistrements cibles et 60 contacts associés
+
+Contrôle de la session web
+ensiasd.etudiant | 48 visibles pour admin
+ensiasd.note | 192 visibles pour admin
+Page de connexion sur l’adresse Wi-Fi de l’hôte | HTTP 200
+
+Tests de bornes dans une transaction annulée
+Borne haute | 25/20 refusé par Odoo 19
+Borne basse | 0/20 et 15/20 | finale=9.0 | résultat=incomplet
