@@ -1,5 +1,7 @@
 # Migration des données ENSIASD
 
+La migration correspond à l’étape 8 du [dossier des 14 étapes du cycle de vie ERP](../docs/cycle_de_vie_erp.md).
+
 Les sept fichiers de [données brutes](donnees_brutes/) simulent la scolarité de l’ENSIASD Taroudant sur un premier semestre de chaque cycle. Le jeu comprend 48 étudiants fictifs, soit 8 par parcours, et 24 modules, soit 4 par parcours. Chaque module a une séance hebdomadaire, un contrôle, un examen et une ligne de notes par étudiant inscrit.
 
 | Code | Parcours | Cycle | Durée |
