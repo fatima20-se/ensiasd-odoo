@@ -1,0 +1,17 @@
+<odoo>
+  <!-- Calendrier : rattrape les contrôles/examens déjà saisis -->
+  <function model='ensiasd.evaluation' name='_sync_all'/>
+
+  <!-- Employés : action "Actions" de la liste des utilisateurs -->
+  <record id='action_fiche_employe' model='ir.actions.server'>
+    <field name='name'>ENSIASD : créer la fiche employé</field>
+    <field name='model_id' ref='base.model_res_users'/>
+    <field name='binding_model_id' ref='base.model_res_users'/>
+    <field name='state'>code</field>
+    <field name='code'>
+for user in records:
+    if not user.employee_id:
+        user.action_create_employee()
+    </field>
+  </record>
+</odoo>
