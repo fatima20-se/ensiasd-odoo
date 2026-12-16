@@ -14,6 +14,13 @@ SYSTEM_PROMPT = (
     'de façon fidèle : tu n’ajoutes aucune information absente du texte.'
 )
 GROUPE_PROF = 'ensiasd_gestion.group_professeur'
+ERREURS_TEMPORAIRES = {
+    None: 'Le service IA a dépassé le délai de réponse.',
+    429: 'Le service IA a atteint sa limite de requêtes.',
+    502: 'Le service IA est temporairement indisponible (HTTP 502).',
+    503: 'Le service IA est temporairement indisponible (HTTP 503).',
+    504: 'Le service IA a dépassé le délai de réponse (HTTP 504).',
+}
 
 
 class Cours(models.Model):
@@ -81,7 +88,7 @@ class Cours(models.Model):
             morceaux.append(courant)
         return morceaux
 
-       # ---------- appel au modèle d'IA ----------
+    # ---------- appel au modèle d'IA ----------
     def _appeler_llm(self, prompt):
         param = self.env['ir.config_parameter'].sudo()
         url = param.get_param('ensiasd_resume_ia.api_url')
@@ -110,32 +117,41 @@ class Cours(models.Model):
         for tentative in range(3):
             try:
                 rep = requests.post(
-                    url, headers=entetes, json=corps, timeout=180
+                    url, headers=entetes, json=corps, timeout=(5, 25)
                 )
+            except requests.exceptions.Timeout:
+                rep = None
+            except requests.exceptions.RequestException:
+                raise UserError('Impossible de joindre le service IA.') from None
 
-                if rep.status_code == 429 and tentative < 2:
-                    attente = rep.headers.get('Retry-After')
+            statut = rep.status_code if rep is not None else None
+            if statut in ERREURS_TEMPORAIRES:
+                secondes = 2 ** tentative
+                attente = rep.headers.get('Retry-After') if rep is not None else None
+                if attente:
                     try:
-                        secondes = float(attente) if attente else 2 ** (tentative + 1)
+                        secondes = max(0.0, float(attente))
                     except ValueError:
-                        secondes = 2 ** (tentative + 1)
+                        pass
+                if tentative == 2 or secondes > 5:
+                    raise UserError(ERREURS_TEMPORAIRES[statut] + ' Réessayez dans quelques instants.')
+                _logger.info('Service IA (%s), nouvel essai dans %s s.', statut or 'délai', secondes)
+                time.sleep(secondes)
+                continue
 
-                    _logger.warning(
-                        'Limite Gemini atteinte (429). Nouvelle tentative dans %s secondes.',
-                        secondes
-                    )
-                    time.sleep(secondes)
-                    continue
-
+            try:
                 rep.raise_for_status()
-                return modele, rep.json()['choices'][0]['message']['content'].strip()
-
-            except requests.exceptions.RequestException as e:
+            except requests.exceptions.RequestException:
                 raise UserError(
-                    'Erreur de communication avec le modèle d’IA : %s' % e
-                )
-            except (KeyError, IndexError, ValueError):
-                raise UserError('Réponse inattendue du modèle d’IA.')
+                    'Le service IA a renvoyé une erreur HTTP %s.' % statut
+                ) from None
+            try:
+                resume = rep.json()['choices'][0]['message']['content']
+            except (KeyError, IndexError, TypeError, ValueError):
+                raise UserError('Réponse inattendue du modèle d’IA.') from None
+            if not isinstance(resume, str) or not resume.strip():
+                raise UserError('Le modèle d’IA n’a renvoyé aucun résumé.')
+            return modele, resume.strip()
 
     # ---------- action du bouton ----------
     def action_generer_resume(self):

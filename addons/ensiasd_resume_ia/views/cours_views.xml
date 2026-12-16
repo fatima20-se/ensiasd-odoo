@@ -5,8 +5,53 @@
     <field name='arch' type='xml'>
       <list>
         <field name='name'/><field name='module_id'/><field name='filiere_id'/>
-        <field name='etat'/><field name='date_resume'/>
+        <field name='etat' widget='badge' decoration-success="etat == 'genere'"
+               decoration-warning="etat == 'brouillon'" decoration-danger="etat == 'erreur'"/>
+        <field name='date_resume'/>
       </list>
+    </field>
+  </record>
+
+  <record id='view_cours_kanban' model='ir.ui.view'>
+    <field name='name'>ensiasd.cours.kanban</field>
+    <field name='model'>ensiasd.cours</field>
+    <field name='arch' type='xml'>
+      <kanban quick_create='false' records_draggable='false'>
+        <field name='date_resume'/>
+        <templates>
+          <t t-name='card'>
+            <div class='d-flex flex-wrap align-items-start justify-content-between gap-2'>
+              <field name='name' class='fw-semibold fs-5 text-break'/>
+              <field name='etat' widget='badge' decoration-success="etat == 'genere'"
+                     decoration-warning="etat == 'brouillon'" decoration-danger="etat == 'erreur'"/>
+            </div>
+            <div class='d-flex flex-column gap-1 mt-2'>
+              <field name='module_id'/>
+              <field name='filiere_id' class='text-muted'/>
+            </div>
+            <footer t-if='record.date_resume.raw_value'>
+              <span class='text-muted'>Résumé généré le <field name='date_resume' widget='date'/></span>
+            </footer>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <record id='view_cours_search' model='ir.ui.view'>
+    <field name='name'>ensiasd.cours.search</field>
+    <field name='model'>ensiasd.cours</field>
+    <field name='arch' type='xml'>
+      <search>
+        <field name='name'/>
+        <field name='module_id'/>
+        <field name='filiere_id'/>
+        <filter name='generes' string='Résumés générés' domain="[('etat', '=', 'genere')]"/>
+        <filter name='brouillons' string='Brouillons' domain="[('etat', '=', 'brouillon')]"
+                groups='ensiasd_gestion.group_professeur'/>
+        <filter name='erreurs' string='En erreur' domain="[('etat', '=', 'erreur')]"
+                groups='ensiasd_gestion.group_professeur'/>
+      </search>
     </field>
   </record>
 
@@ -18,32 +63,39 @@
         <header>
           <button name='action_generer_resume' type='object'
                   string='Générer le résumé' class='btn-primary'
-                  invisible='not fichier'
+                  invisible="not fichier or etat == 'erreur'"
+                  groups='ensiasd_gestion.group_professeur'/>
+          <button name='action_generer_resume' type='object'
+                  string='Réessayer' class='btn-primary'
+                  invisible="not fichier or etat != 'erreur'"
                   groups='ensiasd_gestion.group_professeur'/>
           <field name='etat' widget='statusbar' statusbar_visible='brouillon,genere'/>
         </header>
         <sheet>
+          <div class='oe_title'>
+            <label for='name' class='oe_edit_only'/>
+            <h1><field name='name'/></h1>
+          </div>
           <group>
             <group>
-              <field name='name'/>
               <field name='module_id'/>
+              <field name='filiere_id'/>
+            </group>
+            <group groups='ensiasd_gestion.group_professeur'>
               <field name='professeur_id' groups='ensiasd_gestion.group_professeur'/>
-            </group>
-            <group>
-              <field name='fichier' filename='fichier_nom'
-                     groups='ensiasd_gestion.group_professeur'/>
-              <field name='fichier_nom' invisible='1'
-                     groups='ensiasd_gestion.group_professeur'/>
+              <field name='fichier' filename='fichier_nom'/>
+              <field name='fichier_nom' invisible='1'/>
             </group>
           </group>
-          <group string='Résumé'>
-            <field name='resume' nolabel='1' readonly='1'/>
-          </group>
-          <group string='Informations techniques'
-                 groups='ensiasd_gestion.group_professeur'>
+          <div class='alert alert-danger' role='alert' invisible='not message_erreur'
+               groups='ensiasd_gestion.group_professeur'>
+            <field name='message_erreur' nolabel='1'/>
+          </div>
+          <separator string='Résumé' invisible='not resume'/>
+          <field name='resume' nolabel='1' readonly='1' invisible='not resume'/>
+          <group invisible='not date_resume' groups='ensiasd_gestion.group_professeur'>
             <field name='modele_ia'/>
             <field name='date_resume'/>
-            <field name='message_erreur' invisible='not message_erreur'/>
           </group>
         </sheet>
       </form>
@@ -52,8 +104,10 @@
 
   <record id='action_cours' model='ir.actions.act_window'>
     <field name='name'>Cours et résumés</field>
+    <field name='path'>ensiasd-cours</field>
     <field name='res_model'>ensiasd.cours</field>
-    <field name='view_mode'>list,form</field>
+    <field name='view_mode'>kanban,list,form</field>
+    <field name='search_view_id' ref='view_cours_search'/>
   </record>
 
   <menuitem id='menu_cours' name='Cours et résumés IA'

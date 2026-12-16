@@ -100,6 +100,20 @@ Pour travailler dans la même base, chaque membre de l’équipe se connecte à 
 
 L’import peut être relancé dans la base de démonstration. Les identifiants externes stables permettent de mettre à jour les enregistrements du lot. [Documentation Odoo 19 sur l’import](https://www.odoo.com/documentation/19.0/applications/essentials/export_import_data.html)
 
+### Site web, planning et résumés
+
+Sur une base `ensiasd_demo` qui contient déjà la scolarité, appliquer les vues du planning et installer le site et les résumés IA depuis la racine du dépôt.
+
+```powershell
+docker compose -p ensiasd19 up -d
+docker compose -p ensiasd19 exec -T odoo odoo -d ensiasd_demo -u ensiasd_gestion -i ensiasd_site,ensiasd_resume_ia --stop-after-init --no-http --db_host=db --db_user=odoo --db_password=odoo
+docker compose -p ensiasd19 restart odoo
+```
+
+Pour mettre à jour les trois modules déjà installés, utiliser `-u ensiasd_gestion,ensiasd_site,ensiasd_resume_ia` à la place des options `-u` et `-i` de cette commande. L’[accueil public](http://localhost:8070/) charge le logo et la photo livrés avec le module `ensiasd_site`. Le bouton **Espace scolarité** mène à la connexion Odoo. La [configuration de Gemini](../addons/ensiasd_resume_ia/README.md) s’effectue dans chaque base Odoo.
+
+Pour créer les fiches Employés après l’import, sélectionner les comptes professeurs dans **Paramètres → Utilisateurs**, puis choisir **Actions → ENSIASD : créer la fiche employé**. Odoo ignore les comptes qui ont déjà une fiche.
+
 ### Recette par le shell Odoo
 
 La commande suivante rejoue l’import dans une transaction de test, rapproche les notes avec les enregistrements Odoo et vérifie la stabilité des identifiants. Elle contrôle aussi la visibilité des notes d’un étudiant et des séances d’un professeur, puis annule la transaction. [Documentation Odoo 19 sur le shell](https://www.odoo.com/documentation/19.0/developer/reference/cli.html#shell-open-a-shell)
