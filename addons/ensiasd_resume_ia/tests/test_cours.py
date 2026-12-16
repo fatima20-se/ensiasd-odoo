@@ -140,7 +140,7 @@ class TestCours(TransactionCase):
 
         self.assertEqual(''.join(morceaux), texte + '\n')
 
-    def test_retry_erreur_429(self):
+    def test_retry_erreurs_429_et_503(self):
         params = self.env['ir.config_parameter'].sudo()
         params.set_param(
             'ensiasd_resume_ia.api_url',
@@ -155,10 +155,6 @@ class TestCours(TransactionCase):
             'modele-test'
         )
 
-        reponse_429 = MagicMock()
-        reponse_429.status_code = 429
-        reponse_429.headers = {'Retry-After': '0'}
-
         reponse_ok = MagicMock()
         reponse_ok.status_code = 200
         reponse_ok.json.return_value = {
@@ -167,19 +163,18 @@ class TestCours(TransactionCase):
             }]
         }
 
-        with patch(
-            'requests.post',
-            side_effect=[reponse_429, reponse_ok]
-        ) as appel, patch('time.sleep') as attente:
+        for statut, entetes, delai in [(429, {'Retry-After': '0'}, 0.0), (503, {}, 1)]:
+            with self.subTest(statut=statut):
+                reponse_erreur = MagicMock(status_code=statut, headers=entetes)
+                with patch(
+                    'requests.post', side_effect=[reponse_erreur, reponse_ok]
+                ) as appel, patch('time.sleep') as attente:
+                    modele, resume = self.env['ensiasd.cours']._appeler_llm('Texte du cours')
 
-            modele, resume = self.env[
-                'ensiasd.cours'
-            ]._appeler_llm('Texte du cours')
-
-        self.assertEqual(modele, 'modele-test')
-        self.assertEqual(resume, 'Résumé réussi')
-        self.assertEqual(appel.call_count, 2)
-        attente.assert_called_once_with(0.0)
+                self.assertEqual(modele, 'modele-test')
+                self.assertEqual(resume, 'Résumé réussi')
+                self.assertEqual(appel.call_count, 2)
+                attente.assert_called_once_with(delai)
 
     def test_etudiant_ne_peut_pas_lire_pdf(self):
         cours = self._cours(self.mod_gi)
