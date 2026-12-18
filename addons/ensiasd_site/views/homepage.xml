@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <template id="homepage_assets" inherit_id="website.layout" name="Styles de l’accueil ENSIASD">
+    <xpath expr="//head" position="inside">
+      <t t-if="main_object and main_object._name == 'website.page' and main_object.key == 'ensiasd_site.page_home'">
+        <t t-call-assets="ensiasd_site.assets_homepage" t-js="false"/>
+      </t>
+    </xpath>
+  </template>
+
+  <record id="page_home" model="website.page">
+    <field name="name">ENSIASD Taroudant</field>
+    <field name="key">ensiasd_site.page_home</field>
+    <field name="url">/ensiasd</field>
+    <field name="website_id" ref="website.default_website"/>
+    <field name="type">qweb</field>
+    <field name="is_published" eval="True"/>
+    <field name="header_visible" eval="False"/>
+    <field name="footer_visible" eval="False"/>
+    <field name="arch" type="xml">
+      <t t-name="ensiasd_site.page_home">
+        <t t-call="website.layout" additional_title.translate="ENSIASD Taroudant">
+          <div id="wrap" class="oe_structure ensiasd-site">
+            <header class="ensiasd-header">
+              <div class="ensiasd-container ensiasd-header-row">
+                <a class="ensiasd-brand" href="/ensiasd" aria-label="ENSIASD Taroudant, accueil">
+                  <span class="ensiasd-seal" aria-hidden="true">
+                    <img src="/ensiasd_site/static/src/img/logo_ensiasd.png" width="632" height="395" alt=""/>
+                  </span>
+                  <span><strong>ENSIASD</strong><small>Université Ibn Zohr</small></span>
+                </a>
+                <nav class="ensiasd-nav" aria-label="Navigation du site">
+                  <a href="#formations">Formations</a>
+                  <a href="#campus">Campus</a>
+                </nav>
+                <a class="ensiasd-button ensiasd-button-outline ensiasd-header-access" href="/web/login?redirect=/odoo">Espace scolarité <span aria-hidden="true">↗</span></a>
+              </div>
+            </header>
+
+            <section id="campus" class="ensiasd-hero" aria-labelledby="ensiasd-title">
+              <div class="ensiasd-container ensiasd-hero-grid">
+                <div class="ensiasd-hero-copy">
+                  <p class="ensiasd-kicker">ENSIASD Taroudant</p>
+                  <h1 id="ensiasd-title">Intelligence artificielle et sciences des données</h1>
+                  <p class="ensiasd-hero-description">L’École nationale supérieure de Taroudant forme des ingénieurs dans cinq filières du numérique, de l’ingénierie logicielle à la gouvernance des systèmes d’information.</p>
+                  <a class="ensiasd-button ensiasd-button-primary" href="#formations">Découvrir les formations <span aria-hidden="true">↓</span></a>
+                </div>
+                <figure class="ensiasd-campus-photo">
+                  <img src="/ensiasd_site/static/src/img/bgensiasd.jpg" width="450" height="600" alt="Cour intérieure avec des arcades et un jardin" fetchpriority="high"/>
+                  <figcaption>Taroudant, Maroc</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section id="formations" class="ensiasd-formations" aria-labelledby="ensiasd-training-title">
+              <div class="ensiasd-container">
+                <div class="ensiasd-section-heading">
+                  <div>
+                    <h2 id="ensiasd-training-title">Parcours de formation</h2>
+                    <p>Deux ans en cycle préparatoire, puis trois ans en cycle ingénieur.</p>
+                  </div>
+                  <a class="ensiasd-text-link" href="https://formations.uiz.ac.ma/formations/?etablissement=20">Catalogue de l’université <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="ensiasd-program-grid">
+                  <article class="ensiasd-program ensiasd-program-prep">
+                    <p class="ensiasd-program-cycle">Cycle préparatoire</p>
+                    <h3>Années préparatoires</h3>
+                    <p>Mathématiques, informatique et bases scientifiques pour préparer le cycle ingénieur.</p>
+                  </article>
+                  <article class="ensiasd-program">
+                    <p class="ensiasd-program-cycle">Cycle ingénieur</p>
+                    <h3>Ingénierie logicielle</h3>
+                    <p>Concevoir et développer des applications et des systèmes logiciels.</p>
+                  </article>
+                  <article class="ensiasd-program">
+                    <p class="ensiasd-program-cycle">Cycle ingénieur</p>
+                    <h3>Sciences des données, Big Data et IA</h3>
+                    <p>Analyser les données et construire des modèles d’intelligence artificielle.</p>
+                  </article>
+                  <article class="ensiasd-program">
+                    <p class="ensiasd-program-cycle">Cycle ingénieur</p>
+                    <h3>Sécurité IT et confiance numérique</h3>
+                    <p>Protéger les données, les infrastructures et les services numériques.</p>
+                  </article>
+                  <article class="ensiasd-program">
+                    <p class="ensiasd-program-cycle">Cycle ingénieur</p>
+                    <h3>Data Engineering and Intelligent Systems</h3>
+                    <p>Concevoir des chaînes de traitement de données et des systèmes intelligents.</p>
+                  </article>
+                  <article class="ensiasd-program">
+                    <p class="ensiasd-program-cycle">Cycle ingénieur</p>
+                    <h3>Management et gouvernance des systèmes d’information</h3>
+                    <p>Piloter les systèmes d’information et accompagner leur évolution.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="ensiasd-access" aria-labelledby="ensiasd-access-title">
+              <div class="ensiasd-container ensiasd-access-row">
+                <div>
+                  <h2 id="ensiasd-access-title">Espace scolarité</h2>
+                  <p>Emplois du temps, évaluations, notes et résumés de cours selon votre rôle.</p>
+                </div>
+                <a class="ensiasd-button ensiasd-button-light" href="/web/login?redirect=/odoo">Accéder à mon espace <span aria-hidden="true">↗</span></a>
+              </div>
+            </section>
+
+            <footer class="ensiasd-footer">
+              <div class="ensiasd-container ensiasd-footer-row">
+                <div class="ensiasd-full-logo">
+                  <img src="/ensiasd_site/static/src/img/logo_ensiasd.png" width="632" height="395" alt="Logo bilingue de l’ENSIASD Taroudant" loading="lazy"/>
+                </div>
+                <p>Site de démonstration du projet ERP</p>
+                <a class="ensiasd-text-link" href="https://ensiasd.uiz.ac.ma/">Site officiel de l’ENSIASD <span aria-hidden="true">↗</span></a>
+              </div>
+            </footer>
+          </div>
+        </t>
+      </t>
+    </field>
+  </record>
+
+  <record id="website.default_website" model="website">
+    <field name="name">ENSIASD Taroudant</field>
+    <field name="logo" type="base64" file="ensiasd_site/static/src/img/logo_ensiasd.png"/>
+    <field name="homepage_url">/ensiasd</field>
+  </record>
+</odoo>

@@ -62,6 +62,8 @@ class Evaluation(models.Model):
     event_id = fields.Many2one(
         'calendar.event', 'Événement calendrier', readonly=True,
         copy=False, ondelete='set null')
+    debut_calendrier = fields.Datetime(related='event_id.start', store=True)
+    fin_calendrier = fields.Datetime(related='event_id.stop', store=True)
 
     def _sync_calendrier(self):
         """Crée ou met à jour l'événement du calendrier (surveillants invités)."""

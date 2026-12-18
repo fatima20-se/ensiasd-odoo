@@ -9,6 +9,7 @@ services:
       - db-data:/var/lib/postgresql/data
   odoo:
     build: .
+    command: ["odoo", '--db-filter=^ensiasd_demo\Z']
     depends_on: [db]
     ports: ["8070:8069"]
     environment:
